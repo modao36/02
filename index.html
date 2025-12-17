@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>均值不等式及其应用 - 新高考数学教学案</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2ecc71;
+            --accent-color: #e74c3c;
+            --light-bg: #f9f9f9;
+            --dark-bg: #34495e;
+            --text-color: #333;
+            --light-text: #fff;
+            --border-radius: 8px;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-bg));
+            color: var(--light-text);
+            padding: 30px 0;
+            text-align: center;
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .nav-container {
+            background-color: var(--light-bg);
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .nav-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: bold;
+        }
+        
+        .nav-btn:hover {
+            background-color: var(--dark-bg);
+            transform: translateY(-3px);
+        }
+        
+        .section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        
+        .section-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+        
+        .section-header:hover {
+            background-color: var(--dark-bg);
+        }
+        
+        .section-header h2 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+        
+        .toggle-icon {
+            font-size: 1.2rem;
+            transition: var(--transition);
+            transform: rotate(0deg);
+        }
+        
+        .section.active .toggle-icon {
+            transform: rotate(180deg);
+        }
+        
+        .section-content {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.3s ease;
+        }
+        
+        .section.active .section-content {
+            max-height: 5000px;
+            padding: 20px;
+        }
+        
+        .subsection {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .subsection:last-child {
+            border-bottom: none;
+        }
+        
+        h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        h4 {
+            color: var(--dark-bg);
+            margin: 15px 0 10px;
+            font-size: 1.1rem;
+        }
+        
+        p {
+            margin-bottom: 15px;
+        }
+        
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        .formula {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin: 15px 0;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .blank-container {
+            display: inline-block;
+            position: relative;
+            margin: 0 5px;
+        }
+        
+        .blank-answer {
+            display: inline-block;
+            background-color: #2ecc71;
+            color: #2ecc71;
+            padding: 2px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+            min-width: 50px;
+            text-align: center;
+            border: 1px dashed #2ecc71;
+            font-weight: bold;
+            line-height: 1.5;
+        }
+        
+        .blank-answer.show {
+            background-color: #fff9c4;
+            color: #2e7d32;
+            font-weight: bold;
+            border: 1px solid #2ecc71;
+        }
+        
+        .example {
+            background-color: #e8f5e9;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin: 15px 0;
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .example-title {
+            color: var(--secondary-color);
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .warning {
+            background-color: #ffebee;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin: 15px 0;
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        .warning-title {
+            color: var(--accent-color);
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 10px;
+        }
+        
+        .toggle-all-btn {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+        
+        .toggle-all-btn:hover {
+            background-color: #27ae60;
+        }
+        
+        .highlight {
+            background-color: #fff9c4;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        
+        .step {
+            margin-bottom: 10px;
+            padding-left: 15px;
+            border-left: 3px solid var(--primary-color);
+        }
+        
+        .step-number {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 25px;
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                margin-bottom: 5px;
+            }
+            
+            .section-header h2 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>均值不等式及其应用</h1>
+            <p class="subtitle">新高考数学考点深度解析与教学案</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="nav-container">
+            <div class="nav-buttons">
+                <button class="nav-btn" data-target="definition">基本定义</button>
+                <button class="nav-btn" data-target="formula-theorem">公式与定理</button>
+                <button class="nav-btn" data-target="basic-knowledge">基础知识</button>
+                <button class="nav-btn" data-target="variations">变式与推论</button>
+                <button class="nav-btn" data-target="conclusions">重要结论</button>
+                <button class="nav-btn" data-target="problem-solving">解题方法</button>
+                <button class="nav-btn" data-target="common-errors">易错点分析</button>
+                <button class="nav-btn" data-target="question-types">题型总结</button>
+            </div>
+        </div>
+        
+        <section id="definition" class="section active">
+            <div class="section-header">
+                <h2>一、基本定义</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="subsection">
+                    <h3>1. 基本不等式</h3>
+                    <p>如果 \(a>0\)， \(b>0\)，那么 <span class="blank-container"><span class="blank-answer">\(\sqrt{ab}\le\frac{a+b}{2}\)</span></span>，当且仅当 <span class="blank-container"><span class="blank-answer">\(a=b\)</span></span> 时，等号成立。</p>
+                    <p>其中，\(\frac{a+b}{2}\) 叫作 \(a\)， \(b\) 的算术平均数，\(\sqrt{ab}\) 叫作 \(a\)， \(b\) 的几何平均数。即正数 \(a\)， \(b\) 的算术平均数 <span class="blank-container"><span class="blank-answer">不小于</span></span> 它们的几何平均数。</p>
+                    
+                    <div class="formula">
+                        <p><strong>基本不等式1：</strong> 若 \(a\)， \(b\in R\)，则 <span class="blank-container"><span class="blank-answer">\(a^2+b^2\geq2ab\)</span></span>，当且仅当 <span class="blank-container"><span class="blank-answer">\(a=b\)</span></span> 时取等号；</p>
+                        <p><strong>基本不等式2：</strong> 若 \(a\)， \(b\in R^+\)，则 <span class="blank-container"><span class="blank-answer">\(\frac{a+b}{2}\geq\sqrt{ab}\)</span></span>（或 <span class="blank-container"><span class="blank-answer">\(a+b\geq2\sqrt{ab}\)</span></span>），当且仅当 <span class="blank-container"><span class="blank-answer">\(a=b\)</span></span> 时取等号。</p>
+                    </div>
+                    
+                    <div class="controls">
+                        <button class="toggle-all-btn">显示/隐藏所有答案</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="formula-theorem" class="section">
+            <div class="section-header">
+                <h2>二、公式与定理</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="subsection">
+                    <h3>1. 两个基本不等式的异同</h3>
+                    <ul>
+                        <li>两个基本不等式中实数 \(a\)， \(b\) 的取值范围是 <span class="blank-container"><span class="blank-answer">不同的</span></span>，运用第二个不等式时，\(a\)， \(b\) 必须都是 <span class="blank-container"><span class="blank-answer">正实数</span></span>。</li>
+                        <li>两个基本不等式中等号成立的条件：<span class="blank-container"><span class="blank-answer">当且仅当 \(a=b\) 时取等号</span></span>。</li>
+                        <li>两个基本不等式的变形：</li>
+                    </ul>
+                    
+                    <div class="formula">
+                        <p>第一个不等式可变形为：<span class="blank-container"><span class="blank-answer">\(a^2+3b^2\geq2b(a+b)\)</span></span> 或 <span class="blank-container"><span class="blank-answer">\(2a^2+2b^2\geq(a+b)^2\)</span></span>，其中 \(a\)， \(b\in R\)；</p>
+                        <p>第二个不等式可变形为：<span class="blank-container"><span class="blank-answer">\((\sqrt a+\sqrt b)^2\geq4\sqrt{ab}\)</span></span> 或 <span class="blank-container"><span class="blank-answer">\(ab\le(\frac{a+b}{2})^2\)</span></span>，其中 \(a\)， \(b\in R^+\)。</p>
+                    </div>
+                    
+                    <div class="controls">
+                        <button class="toggle-all-btn">显示/隐藏所有答案</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="basic-knowledge" class="section">
+            <div class="section-header">
+                <h2>三、基础知识</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="subsection">
+                    <h3>1. 基本不等式应用条件</h3>
+                    <p>常用基本不等式2来求最值：当两个正数 \(a\)， \(b\) 的积为定值时，由 \(a+b\geq2\sqrt{ab}\) 可得当 <span class="blank-container"><span class="blank-answer">\(a=b\)</span></span> 时，它们的和 <span class="blank-container"><span class="blank-answer">有最小值</span></span>；当两个正数 \(a\)， \(b\) 的和为定值时，由 <span class="blank-container"><span class="blank-answer">\(ab\le(\frac{a+b}{2})^2\)</span></span> 可得当 <span class="blank-container"><span class="blank-answer">\(a=b\)</span></span> 时，它们的积 <span class="blank-container"><span class="blank-answer">有最大值</span></span>，正所谓 <span class="highlight">"积定和最小，和定积最大"</span>。</p>
+                    
+                    <div class="example">
+                        <p class="example-title">示例：</p>
+                        <p>已知 \(x>0\)， \(y>0\)。</p>
+                        <ul>
+                            <li>若 \(x+y=s\)（和为定值），则当 <span class="blank-container"><span class="blank-answer">\(x=y\)</span></span> 时，积 \(xy\) 取得最大值 <span class="blank-container"><span class="blank-answer">\(\frac{s^2}{4}\)</span></span>；</li>
+                            <li>若 \(xy=p\)（积为定值），则当 <span class="blank-container"><span class="blank-answer">\(x=y\)</span></span> 时，和 \(x+y\) 取得最小值 <span class="blank-container"><span class="blank-answer">\(2\sqrt p\)</span></span>。</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="warning">
+                        <p class="warning-title">注意：</p>
+                        <p>此结论应用的前提条件是 <span class="highlight">"一正"、"二定"、"三相等"</span>。</p>
+                        <ul>
+                            <li>"一正"指 <span class="blank-container"><span class="blank-answer">正实数</span></span>；</li>
+                            <li>"二定"指求最值时 <span class="blank-container"><span class="blank-answer">和或积为定值</span></span>；</li>
+                            <li>"三相等"指满足 <span class="blank-container"><span class="blank-answer">等号成立的条件</span></span>，即取等条件成立。</li>
+                        </ul>
+                        <p>连续使用基本不等式要注意 <span class="blank-container"><span class="blank-answer">取值条件一致</span></span>。</p>
+                        <p>当 \(x<0\)， \(y<0\) 时，<span class="blank-container"><span class="blank-answer">\(x+y\le-2\sqrt{xy}\)</span></span>。</p>
+                    </div>
+                    
+                    <div class="controls">
+                        <button class="toggle-all-btn">显示/隐藏所有答案</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="variations" class="section">
+            <div class="section-header">
+                <h2>四、变式与推论</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="subsection">
+                    <h3>1. 基本不等式的推广</h3>
+                    <p>对于 \(n\) 个正数 \(a_1, a_2, \ldots, a_n\)，有：</p>
+                    <div class="formula">
+                        <p>\(\frac{a_1 + a_2 + \cdots + a_n}{n} \geq \sqrt[n]{a_1 a_2 \cdots a_n}\)</p>
+                    </div>
+                    <p>当且仅当 <span class="blank-container"><span class="blank-answer">\(a_1 = a_2 = \cdots = a_n\)</span></span> 时等号成立。</p>
+                    
+                    <h3>2. 加权均值不等式</h3>
+                    <p>若 \(a_i > 0, w_i > 0 (i=1,2,\ldots,n)\)，且 \(w_1 + w_2 + \cdots + w_n = 1\)，则：</p>
+                    <div class="formula">
+                        <p>\(w_1 a_1 + w_2 a_2 + \cdots + w_n a_n \geq a_1^{w_1} a_2^{w_2} \cdots a_n^{w_n}\)</p>
+                    </div>
+                    
+                    <div class="controls">
+                        <button class="toggle-all-btn">显示/隐藏所有答案</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="conclusions" class="section">
+            <div class="section-header">
+                <h2>五、重要结论与规律</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="subsection">
+                    <h3>1. 常用不等式链</h3>
+                    <p>对于正实数 \(a, b\)，有以下不等式链：</p>
+                    <div class="formula">
+                        <p>\(\frac{2}{\frac{1}{a}+\frac{1}{b}} \leq \sqrt{ab} \leq \frac{a+b}{2} \leq \sqrt{\frac{a^2+b^2}{2}}\)</p>
+                    </div>
+                    <p>其中：</p>
+                    <ul>
+                        <li>\(\frac{2}{\frac{1}{a}+\frac{1}{b}}\) 是 <span class="blank-container"><span class="blank-answer">调和平均数</span></span></li>
+                        <li>\(\sqrt{ab}\) 是 <span class="blank-container"><span class="blank-answer">几何平均数</span></span></li>
+                        <li>\(\frac{a+b}{2}\) 是 <span class="blank-container"><span class="blank-answer">算术平均数</span></span></li>
+                        <li>\(\sqrt{\frac{a^2+b^2}{2}}\) 是 <span class="blank-container"><span class="blank-answer">平方平均数</span></span></li>
+                    </ul>
+                    
+                    <h3>2. 柯西不等式</h3>
+                    <p>对于任意实数 \(a_1, a_2, \ldots, a_n\) 和 \(b_1, b_2, \ldots, b_n\)，有：</p>
+                    <div class="formula">
+                        <p>\((a_1^2 + a_2^2 + \cdots + a_n^2)(b_1^2 + b_2^2 + \cdots + b_n^2) \geq (a_1b_1 + a_2b_2 + \cdots + a_nb_n)^2\)</p>
+                    </div>
+                    <p>当且仅当 <span class="blank-container"><span class="blank-answer">\(\frac{a_1}{b_1} = \frac{a_2}{b_2} = \cdots = \frac{a_n}{b_n}\)</span></span> 时等号成立。</p>
+                    
+                    <div class="controls">
+                        <button class="toggle-all-btn">显示/隐藏所有答案</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="problem-solving" class="section">
+            <div class="section-header">
+                <h2>六、解题方法与技巧</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="subsection">
+                    <h3>题型1：直接使用基本不等式</h3>
+                    
+                    <h4>模型一：\(mx+\frac{n}{x}\) 型</h4>
+                    <div class="formula">
+                        <p>\(mx+\frac{n}{x}\geq2\sqrt{mn}(m>0, n>0)\)，当且仅当 <span class="blank-container"><span class="blank-answer">\(x=\sqrt{\frac{n}{m}}\)</span></span> 时等号成立。</p>
+                    </div>
+                    
+                    <h4>模型二：常用技巧</h4>
+                    <p>利用基本不等式求最值的变形技巧——<span class="highlight">凑、拆、除、代、解</span>。</p>
+                    
+                    <div class="step">
+                        <span class="step-number">1</span>
+                        <strong>凑：</strong> 凑项或凑系数
+                    </div>
+                    <div class="example">
+                        <p class="example-title">例1：凑项</p>
+                        <p>\(mx+\frac{n}{x-a}=m(x-a)+\frac{n}{x-a}+ma\geq2\sqrt{mn}+ma(m>0, n>0)\)，当且仅当 <span class="blank-container"><span class="blank-answer">\(x-a=\sqrt{\frac{n}{m}}\)</span></span> 时等号成立。</p>
+                        
+                        <p class="example-title">例2：凑系数</p>
+                        <p>\(x(1-2x)=\frac{1}{2}\cdot2x(1-2x)\le\frac{1}{2}\cdot\left(\frac{2x+1-2x}{2}\right)^2=\frac{1}{8}\left(0<x<\frac{1}{2}\right)\)；</p>
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">2</span>
+                        <strong>拆：</strong> 分式转化-拆项
+                    </div>
+                    <div class="example">
+                        <p class="example-title">例1</p>
+                        <p>\(\frac{ax^2+bx+c}{x}=ax+b+\frac{c}{x}\geq2\sqrt{ac}+b(a>0, c>0)\)，当且仅当 <span class="blank-container"><span class="blank-answer">\(ax=\frac{c}{x}\)</span></span> 时等号成立。</p>
+                        
+                        <p class="example-title">例2</p>
+                        <p>\(\frac{x^2}{x-2}=\frac{x^2-4+4}{x-2}=x+2+\frac{4}{x-2}=x-2+\frac{4}{x-2}+4\geq2\sqrt{4}+4=8(x>2)\)；</p>
+                        
+                        <p class="example-title">例3</p>
+                        <p>若 \(x<-1\)，则函数 \(y=\frac{x^2+x+4}{x+1}\) (　　)</p>
+                        <p>A．有最大值-5　B．有最小值-5　C．有最大值3　D．有最小值3</p>
+                        <p><strong>答案：</strong> <span class="blank-container"><span class="blank-answer">A</span></span></p>
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">3</span>
+                        <strong>除：</strong> 分式转化-除法
+                    </div>
+                    <div class="example">
+                        <p class="example-title">示例</p>
+                        <p>\(\frac{2x}{x^2+1}=\frac{2}{x+\frac{1}{x}}\le1(x>0)\)；</p>
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">4</span>
+                        <strong>代：</strong> "1"的代换
+                    </div>
+                    <div class="example">
+                        <p class="example-title">示例</p>
+                        <p>已知 \(a>0,b>0,a+b=1\)，求 \(\frac{1}{a}+\frac{1}{b}\) 的最小值。</p>
+                        <p><strong>解析：</strong> \(\frac{1}{a}+\frac{1}{b}=(\frac{1}{a}+\frac{1}{b})(a+b)=2+\frac{b}{a}+\frac{a}{b}\geq\) <span class="blank-container"><span class="blank-answer">\(4\)</span></span>。</p>
+                    </div>
+                    
+                    <h3>题型2："1"的代换</h3>
+                    <p>形如 \(x+y=1\) 和 \(\frac{a}{x}+\frac{b}{y}=1\) 的形式，可以让两个式子进行相乘构造出基本不等式的倒数结构。</p>
+                    
+                    <div class="example">
+                        <p class="example-title">例5</p>
+                        <p>已知 \(a>0\)，\(b>0\)，且 \(\frac{a+1}{a}+\frac{3}{b}=2\)，则 \(3a+b\) 的最小值为(　　)</p>
+                        <p>A．4　B．6　C．9　D．12</p>
+                        <p><strong>答案：</strong> <span class="blank-container"><span class="blank-answer">B</span></span></p>
+                        
+                        <p class="example-title">例6</p>
+                        <p>已知 \(a\)，\(b\) 是两个不同的正数，满足 \(a+b=2ab\)，则 \(3a+2b\) 的最小值是(　　)</p>
+                        <p>A．\(\frac{3+2\sqrt2}{2}\)　B．\(5+2\sqrt6\)　C．3　D．\(\frac{5}{2}+\sqrt6\)</p>
+                        <p><strong>答案：</strong> <span class="blank-container"><span class="blank-answer">A</span></span></p>
+                    </div>
+                    
+                    <div class="warning">
+                        <p class="warning-title">解题总结：</p>
+                        <p>根据条件，凑出"1"，利用乘"1"法。</p>
+                        <p>条件不是"1"时，注意要先把系数化为"1"。</p>
+                    </div>
+                    
+                    <h3>题型3：整体思想</h3>
+                    
+                    <div class="example">
+                        <p class="example-title">例1</p>
+                        <p>若 \(x,y\) 满足 \(x^2+y^2-xy=1\)，则</p>
+                        <p>A. \(x+y\leq1\)　B. \(x+y\geq-2\)　C. \(x^2+y^2\leq2\)　D. \(x^2+y^2\geq1\)</p>
+                        <p><strong>答案：</strong> <span class="blank-container"><span class="blank-answer">BC</span></span></p>
+                        
+                        <p class="example-title">例2</p>
+                        <p>已知 \(a,b\) 是正数，且 \(ab=a+b+3\)，求 \(a+b\) 的最小值。</p>
+                        <p><strong>解析：</strong> \(\because ab\le\left(\frac{a+b}{2}\right)^2,\therefore\left(\frac{a+b}{2}\right)^2\geq a+b+3\)，即 \(\frac{1}{4}\left(a+b\right)^2-\left(a+b\right)-3\geq0\)，解得 <span class="blank-container"><span class="blank-answer">\(a+b\geq6\)</span></span>（\(a+b\leq-2\) 舍去）。</p>
+                        
+                        <p class="example-title">例3</p>
+                        <p>设 \(x\)，\(y\) 为正实数，若 \(8x+4y+8xy=5\)，则 \(2x+y\) 的最小值是（    ）</p>
+                        <p>A．4　B．3　C．2　D．1</p>
+                        <p><strong>答案：</strong> <span class="blank-container"><span class="blank-answer">D</span></span></p>
+                        
+                        <p class="example-title">例4</p>
+                        <p>已知 \(a>0\)，\(b>0\)，且 \(a+3b+ab=9\)，则 \(a+3b\) 的最小值为______。</p>
+                        <p><strong>答案：</strong> <span class="blank-container"><span class="blank-answer">6</span></span></p>
+                    </div>
+                    
+                    <div class="controls">
+                        <button class="toggle-all-btn">显示/隐藏所有答案</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="common-errors" class="section">
+            <div class="section-header">
+                <h2>七、易错点分析与防范</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="subsection">
+                    <h3>1. 忽视"一正"条件</h3>
+                    <div class="warning">
+                        <p class="warning-title">错误示例：</p>
+                        <p>求函数 \(y=x+\frac{1}{x}\) 的最小值。</p>
+                        <p><strong>错误解法：</strong> \(y=x+\frac{1}{x}\geq2\sqrt{x\cdot\frac{1}{x}}=2\)，所以最小值为2。</p>
+                        <p><strong>错误分析：</strong> 忽视了 \(x>0\) 的条件，当 \(x<0\) 时，函数没有最小值。</p>
+                    </div>
+                    
+                    <h3>2. 忽视"二定"条件</h3>
+                    <div class="warning">
+                        <p class="warning-title">错误示例：</p>
+                        <p>求函数 \(y=x+\frac{1}{x}(x>0)\) 的最小值。</p>
+                        <p><strong>错误解法：</strong> \(y=x+\frac{1}{x}\geq2\sqrt{x\cdot\frac{1}{x}}=2\)，所以最小值为2。</p>
+                        <p><strong>错误分析：</strong> 虽然解法正确，但要注意只有当 \(x\cdot\frac{1}{x}\) 为定值时才能使用基本不等式。</p>
+                    </div>
+                    
+                    <h3>3. 忽视"三相等"条件</h3>
+                    <div class="warning">
+                        <p class="warning-title">错误示例：</p>
+                        <p>求函数 \(y=x^2+\frac{1}{x^2}\) 的最小值。</p>
+                        <p><strong>错误解法：</strong> \(y=x^2+\frac{1}{x^2}\geq2\sqrt{x^2\cdot\frac{1}{x^2}}=2\)，所以最小值为2。</p>
+                        <p><strong>错误分析：</strong> 当 \(x^2=\frac{1}{x^2}\) 即 \(x=\pm1\) 时取等号，但要注意定义域。</p>
+                    </div>
+                    
+                    <h3>4. 连续使用基本不等式时忽视等号成立条件的一致性</h3>
+                    <div class="warning">
+                        <p class="warning-title">错误示例：</p>
+                        <p>已知 \(a,b>0\)，求 \(\frac{1}{a}+\frac{1}{b}+\sqrt{ab}\) 的最小值。</p>
+                        <p><strong>错误解法：</strong> \(\frac{1}{a}+\frac{1}{b}+\sqrt{ab}\geq2\sqrt{\frac{1}{ab}}+\sqrt{ab}\geq2\sqrt{2}\)。</p>
+                        <p><strong>错误分析：</strong> 第一个不等式等号成立条件是 \(a=b\)，第二个不等式等号成立条件是 \(\frac{1}{ab}=ab\) 即 \(ab=1\)，两者不能同时成立。</p>
+                    </div>
+                    
+                    <div class="controls">
+                        <button class="toggle-all-btn">显示/隐藏所有答案</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="question-types" class="section">
+            <div class="section-header">
+                <h2>八、题型总结</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="subsection">
+                    <h3>1. 直接应用型</h3>
+                    <p>直接使用基本不等式求最值，注意满足"一正、二定、三相等"的条件。</p>
+                    
+                    <h3>2. 配凑型</h3>
+                    <p>通过凑项、凑系数等方法，将表达式变形为符合基本不等式应用条件的形式。</p>
+                    
+                    <h3>3. "1"的代换型</h3>
+                    <p>利用已知条件中的"1"进行代换，构造出可以使用基本不等式的形式。</p>
+                    
+                    <h3>4. 整体思想型</h3>
+                    <p>将表达式视为一个整体，通过换元或整体代入的方法简化问题。</p>
+                    
+                    <h3>5. 多元最值型</h3>
+                    <p>处理含有多个变量的最值问题，通常需要综合利用各种不等式技巧。</p>
+                    
+                    <h3>6. 实际应用型</h3>
+                    <p>将实际问题转化为数学模型，利用基本不等式求解最优化问题。</p>
+                    
+                    <div class="controls">
+                        <button class="toggle-all-btn">显示/隐藏所有答案</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <p>© 2023 高中数学教学案 | 均值不等式及其应用</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 导航按钮点击事件
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const targetId = this.getAttribute('data-target');
+                    const targetSection = document.getElementById(targetId);
+                    
+                    // 滚动到目标区域
+                    targetSection.scrollIntoView({ behavior: 'smooth' });
+                    
+                    // 展开目标区域
+                    if (!targetSection.classList.contains('active')) {
+                        targetSection.classList.add('active');
+                    }
+                });
+            });
+            
+            // 章节标题点击事件 - 展开/收起
+            const sectionHeaders = document.querySelectorAll('.section-header');
+            sectionHeaders.forEach(header => {
+                header.addEventListener('click', function() {
+                    const section = this.parentElement;
+                    section.classList.toggle('active');
+                });
+            });
+            
+            // 填空点击事件 - 显示/隐藏答案
+            const blankAnswers = document.querySelectorAll('.blank-answer');
+            blankAnswers.forEach(blank => {
+                blank.addEventListener('click', function() {
+                    this.classList.toggle('show');
+                });
+            });
+            
+            // 显示/隐藏所有答案按钮点击事件
+            const toggleAllButtons = document.querySelectorAll('.toggle-all-btn');
+            toggleAllButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const section = this.closest('.subsection');
+                    const blanks = section.querySelectorAll('.blank-answer');
+                    const allShowing = Array.from(blanks).every(blank => blank.classList.contains('show'));
+                    
+                    blanks.forEach(blank => {
+                        if (allShowing) {
+                            blank.classList.remove('show');
+                        } else {
+                            blank.classList.add('show');
+                        }
+                    });
+                });
+            });
+            
+            // 初始化MathJax
+            if (window.MathJax) {
+                window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub]);
+            }
+        });
+    </script>
+</body>
+</html>
